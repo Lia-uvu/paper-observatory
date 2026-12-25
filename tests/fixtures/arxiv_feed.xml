@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <id>https://arxiv.org/api/example</id>
+  <title>ArXiv Query</title>
+  <updated>2026-07-19T00:00:00Z</updated>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>1</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2605.30232v2</id>
+    <updated>2026-07-18T12:00:00Z</updated>
+    <published>2026-05-30T12:00:00Z</published>
+    <title>
+      How's it going? Reinforcement learning recruits a functional welfare axis
+    </title>
+    <summary>
+      We study a functional welfare representation in language models.
+    </summary>
+    <author>
+      <name>A. Researcher</name>
+      <arxiv:affiliation>Example Lab</arxiv:affiliation>
+    </author>
+    <author><name>B. Researcher</name></author>
+    <arxiv:comment>20 pages</arxiv:comment>
+    <arxiv:doi>10.0000/example</arxiv:doi>
+    <arxiv:primary_category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <link href="https://arxiv.org/abs/2605.30232v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.30232v2" rel="related" type="application/pdf" title="pdf"/>
+  </entry>
+</feed>
+

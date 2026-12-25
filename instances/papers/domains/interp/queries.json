@@ -1,0 +1,32 @@
+[
+  {
+    "id": "oa-mech-interp",
+    "source": "openalex",
+    "search_query": "\"mechanistic interpretability\" AND (\"language model\" OR \"LLM\" OR \"transformer\" OR \"neural network\" OR \"diffusion\" OR \"vision-language\")",
+    "tags": ["mechanistic-circuits"]
+  },
+  {
+    "id": "oa-sae",
+    "source": "openalex",
+    "search_query": "\"sparse autoencoder\" AND (\"language model\" OR \"LLM\" OR \"transformer\")",
+    "tags": ["sparse-autoencoders-features"]
+  },
+  {
+    "id": "oa-steering",
+    "source": "openalex",
+    "search_query": "\"activation steering\" OR \"representation engineering\" OR \"persona vector\"",
+    "tags": ["causal-intervention-steering"]
+  },
+  {
+    "id": "oa-causal-circuits",
+    "source": "openalex",
+    "search_query": "(\"causal interpretability\" OR \"circuit discovery\" OR \"attribution patching\" OR \"transcoder\") AND (\"language model\" OR \"LLM\" OR \"transformer\" OR \"neural network\")",
+    "tags": ["mechanistic-circuits"]
+  },
+  {
+    "id": "lw-interp",
+    "source": "lesswrong",
+    "search_query": "interpretability-ml-and-ai",
+    "tags": ["lesswrong"]
+  }
+]

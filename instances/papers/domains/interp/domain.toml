@@ -1,0 +1,5 @@
+id = "interp"
+name = "Interpretability"
+description = "Causal, mechanistic, and behavioral/output-level interpretability research on language models."
+initial_lookback_days = 30
+default_max_results_per_query = 200

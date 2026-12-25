@@ -1,0 +1,110 @@
+{
+  "topics": [
+    {
+      "tag": "mechanistic-circuits",
+      "patterns": [
+        "mechanistic interpretability",
+        "circuit discovery",
+        "attribution graph",
+        "induction head",
+        "superposition",
+        "monosemantic"
+      ]
+    },
+    {
+      "tag": "sparse-autoencoders-features",
+      "patterns": [
+        "sparse autoencoder",
+        "\\bSAEs?\\b",
+        "transcoder",
+        "crosscoder",
+        "dictionary learning"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "neural network",
+        "activation"
+      ]
+    },
+    {
+      "tag": "causal-intervention-steering",
+      "patterns": [
+        "activation patching",
+        "causal scrubbing",
+        "causal abstraction",
+        "activation steering",
+        "representation engineering",
+        "steering vector"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "model"
+      ]
+    },
+    {
+      "tag": "representation-probing",
+      "patterns": [
+        "linear probe",
+        "linear representation",
+        "concept vector",
+        "probing classifier"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "representation"
+      ]
+    },
+    {
+      "tag": "persona-behavioral-interp",
+      "patterns": [
+        "persona vector",
+        "model biology",
+        "behavioral interpretability",
+        "output[- ]level interpretability",
+        "base[- ]?replay"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "model"
+      ]
+    },
+    {
+      "tag": "cot-faithfulness",
+      "patterns": [
+        "chain[- ]of[- ]thought faithfulness",
+        "unfaithful (?:chain[- ]of[- ]thought|reasoning)",
+        "reasoning faithfulness",
+        "post[- ]hoc rationalization"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "reasoning"
+      ]
+    },
+    {
+      "tag": "interp-eval-critique",
+      "patterns": [
+        "interpretability benchmark",
+        "illusion of interpretability",
+        "evaluation of (?:sparse autoencoders|interpretability)",
+        "faithfulness evaluation"
+      ],
+      "context_patterns": [
+        "language model",
+        "\\bLLMs?\\b",
+        "transformer",
+        "interpretability"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+
+# Mutable instance databases and workbench drafts stay local. Domain
+# configuration and curated reports are trackable so each published
+# observation can be audited.
+instances/*/data/*
+instances/*/workbench/*
+instances/*/notes/
+instances/*/issues/
+instances/*/domains/*/taste.md
+
+# Local editorial skills and personal writing notes stay private.
+.agents/
+docs/

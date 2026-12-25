@@ -1,0 +1,38 @@
+id = "papers"
+name = "Papers"
+sources = ["openalex", "lesswrong"]
+kind = "paper"
+timezone = "America/Phoenix"
+request_interval_seconds = 0.3
+user_agent = "observatory/0.2 (mailto:observatory@local)"
+database = "papers.db"
+event_time_field = "published_at"
+item_singular = "paper"
+item_plural = "papers"
+
+# Domain trees: local allenai/specter2_base + hybrid graph (semantic kNN +
+# direct citations/hyperlinks + bibliographic coupling + co-citation) + recursive Leiden.
+embedding_backend = "local"
+embedding_model = "allenai/specter2_base"
+embedding_api_base_env = "OBSERVATORY_EMBEDDING_API_BASE_URL"
+embedding_api_key_env = "OBSERVATORY_EMBEDDING_API_KEY"
+tree_knn_k = 12
+tree_generic_frac = 0.25
+tree_sem_weight = 0.45
+tree_bib_weight = 0.35
+tree_cite_weight = 0.20
+tree_bib_top_k = 10
+tree_bib_min_score = 0.05
+tree_cocite_min_score = 0.05
+tree_split_min_size = 8
+tree_null_rewires = 20
+tree_split_z = 2.0
+tree_seed = 15
+
+# Reusable midlayer runner. The instance renderer supplies the workbench; the
+# engine owns model invocation, submission validation, audit, and atomic write.
+curator_model = "gpt-5.6-sol"
+curator_reasoning_effort = "medium"
+curator_timeout_seconds = 900
+report_max_tokens = 5000
+curator_contract = "curator.md"
