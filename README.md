@@ -74,3 +74,7 @@ Schema upgrades are always explicit—`./bin/observatory migrate instances/paper
 ## Attribution
 
 Thank you to arXiv, OpenAlex, Semantic Scholar, and LessWrong for open access to scholarly metadata.
+
+## License
+
+[MIT](LICENSE)
