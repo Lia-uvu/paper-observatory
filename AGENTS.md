@@ -129,8 +129,32 @@ cd path/to/observatory
 
 ## 验证
 
+push 前必须跑本地门禁（由 `.git/hooks/pre-push` 硬校验）：
+
 ```sh
-python3 -m unittest discover -s tests -v
+./bin/gate.sh
+```
+
+`tests/test_architecture_invariants.py` 除 AST 架构约束与 schema 同步外，也校验公开仓边界（禁止被追踪的私有路径、secret 与本机绝对路径）。
+
+**红区与锁定测试**：
+- 锁定测试：`tests/test_architecture_invariants.py`、`tests/test_database.py`（不得删除或削弱现有断言，`check_gate.py --strict-contracts` 会拦截净负增减）。
+- 红区路径（改动后须按 [.github/verify-rubric.md](.github/verify-rubric.md) 对 `git diff` 做独立只读 Verify 并盖章）：
+  - `engine/src/observatory/db.py`、`engine/src/observatory/config.py`、`engine/src/observatory/submitcheck.py`
+  - `engine/migrations/`
+  - `bin/drive-pack.sh`、`bin/gate.sh`、`scripts/check_gate.py`
+  - `.gitignore`、`.github/workflows/`
+  - `tests/test_architecture_invariants.py`、`tests/test_database.py`
+
+```sh
+python3 scripts/check_gate.py --stamp-verify --note "<summary>"
+python3 scripts/check_gate.py --check-ready
+```
+
+直接跑单测可用：
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 Thank you to arXiv for use of its open access interoperability.

@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import builtins
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -581,6 +582,94 @@ class ArchitectureInvariantsTest(unittest.TestCase):
                 migration_nums.append(int(match.group(1)))
         self.assertTrue(migration_nums, "No NNN-*.sql files found in engine/migrations/")
         self.assertEqual(db.LATEST_SCHEMA_VERSION, max(migration_nums))
+
+    def test_public_repo_boundary(self) -> None:
+        if not (ROOT / ".git").exists():
+            self.skipTest("not a git checkout")
+
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        tracked = [path for path in proc.stdout.split("\x00") if path]
+
+        forbidden_parts = frozenset({
+            ".env",
+            ".agents",
+            "docs",
+            ".venv",
+            "__pycache__",
+            ".DS_Store",
+        })
+        forbidden_path_res = (
+            re.compile(r"^instances/[^/]+/data/"),
+            re.compile(r"^instances/[^/]+/workbench/"),
+            re.compile(r"^instances/[^/]+/notes/"),
+            re.compile(r"^instances/[^/]+/issues/"),
+            re.compile(r"^instances/[^/]+/domains/[^/]+/taste\.md$"),
+        )
+        forbidden_suffixes = (".db", ".sqlite", ".sqlite3", ".bak", ".local.md", ".pyc", ".pyo", ".pyd")
+
+        leaked: list[str] = []
+        for path in tracked:
+            parts = Path(path).parts
+            if any(part in forbidden_parts for part in parts):
+                leaked.append(path)
+            elif any(rx.search(path) for rx in forbidden_path_res):
+                leaked.append(path)
+            elif path.endswith(forbidden_suffixes):
+                leaked.append(path)
+
+        self.assertEqual(
+            leaked,
+            [],
+            f"Private/local files tracked in public repo: {leaked}",
+        )
+
+        secret_pattern = re.compile(
+            r"(\bsk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{35}|AKIA[0-9A-Z]{16}"
+            r"|gh[opusr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]+"
+            r"|xox[baprs]-[A-Za-z0-9-]+"
+            r"|BEGIN (?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?PRIVATE KEY)"
+        )
+        local_path_pattern = re.compile(r"(/Users/|/home/|/Volumes/)")
+        secret_hits: list[str] = []
+        path_hits: list[str] = []
+        for rel_path in tracked:
+            if rel_path.endswith(".DS_Store"):
+                continue
+            full_path = ROOT / rel_path
+            if not full_path.is_file():
+                continue
+            try:
+                raw = full_path.read_bytes()
+            except OSError:
+                continue
+            if b"\x00" in raw[:4096]:
+                continue
+            text = raw.decode("utf-8", errors="ignore")
+            for m in secret_pattern.finditer(text):
+                line_no = text[: m.start()].count("\n") + 1
+                secret_hits.append(f"{rel_path}:{line_no}: secret-like token")
+            if not rel_path.startswith("tests/"):
+                for m in local_path_pattern.finditer(text):
+                    line_no = text[: m.start()].count("\n") + 1
+                    path_hits.append(f"{rel_path}:{line_no}: {m.group(0)}")
+
+        self.assertEqual(
+            secret_hits,
+            [],
+            "Secret-like strings detected in tracked public files:\n"
+            + "\n".join(secret_hits),
+        )
+        self.assertEqual(
+            path_hits,
+            [],
+            "Machine-local absolute paths leaked into tracked public files:\n"
+            + "\n".join(path_hits),
+        )
 
 
 if __name__ == "__main__":
